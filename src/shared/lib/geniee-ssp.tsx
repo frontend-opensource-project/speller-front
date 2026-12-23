@@ -44,6 +44,8 @@ declare global {
 // ✅ 전역 상태: 현재 활성화된 광고 슬롯 ID 추적
 let currentActiveSlots = new Set<string>()
 let initPromise: Promise<void> | null = null
+// 슬롯별로 광고를 마지막으로 요청한 시각 (처음 표시 · 재로드 모두 포함)
+const lastRequestedAt = new Map<string, number>()
 
 /**
  * ✅ registerPassback + rerun을 실행하는 Promise 반환
@@ -194,6 +196,7 @@ export const useRenderGenieeAd = (slotId: string, isInitialized: boolean) => {
         window.gnshbrequest.cmd.push(() => {
           console.log(`[Geniee] Executing applyPassback for ${slotId}.`)
           window.gnshbrequest.applyPassback(slotId, passbackQuery)
+          lastRequestedAt.set(slotId, Date.now())
           processedRef.current = true
         })
       } catch (error) {
@@ -226,7 +229,22 @@ export const reloadAd = (slotId: string) => {
 
     const passbackQuery = `[data-cptid='${slotId}']`
     window.gnshbrequest.applyPassback(slotId, passbackQuery)
+    lastRequestedAt.set(slotId, Date.now())
   })
+}
+
+/**
+ * 마지막 요청(처음 표시 포함)에서 minIntervalMs 이상 지났을 때만 재로드한다.
+ * 아직 지나지 않았으면 예약하지 않고 건너뛴다
+ */
+export const reloadAdAfterInterval = (
+  slotId: string,
+  minIntervalMs: number,
+) => {
+  const elapsed = Date.now() - (lastRequestedAt.get(slotId) ?? 0)
+  if (elapsed < minIntervalMs) return
+
+  reloadAd(slotId)
 }
 
 /**

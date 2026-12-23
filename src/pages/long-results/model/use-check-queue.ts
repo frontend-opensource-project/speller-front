@@ -13,7 +13,6 @@ interface UseCheckQueueParams {
   viewport: ViewportPages // 스크롤이 멈춘 순간의 화면 범위 (use-visible-pages)
   isScrolling: boolean
   held: boolean // true면 요청을 보내지 않는다 (광고 차단 확인 전 · 차단 중)
-  onRequestSent?: () => void // 구간 검사 요청을 보냄 (배너 갱신)
 }
 
 /**
@@ -24,14 +23,10 @@ const useCheckQueue = ({
   viewport,
   isScrolling,
   held,
-  onRequestSent,
 }: UseCheckQueueParams) => {
   const store = useStore<RootState>()
   const [, rerender] = useReducer((n: number) => n + 1, 0)
   const queueRef = useRef<CheckQueue | null>(null)
-  // 대기열은 한 번만 만드므로 콜백은 최신 것을 ref로 부른다
-  const onRequestSentRef = useRef(onRequestSent)
-  onRequestSentRef.current = onRequestSent
 
   if (!queueRef.current) {
     queueRef.current = new CheckQueue({
@@ -50,7 +45,6 @@ const useCheckQueue = ({
           pageIdx,
           textLength: store.getState().longCheck.originalText.length,
         }),
-      onRequestSent: () => onRequestSentRef.current?.(),
     })
   }
   const queue = queueRef.current

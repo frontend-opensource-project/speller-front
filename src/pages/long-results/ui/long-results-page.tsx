@@ -42,7 +42,6 @@ import {
 import { useVisiblePages } from '../model/use-visible-pages'
 import { useCheckQueue } from '../model/use-check-queue'
 import { useAdBlockStatus } from '../model/use-ad-block-status'
-import { useBannerRefresh } from '../model/use-banner-refresh'
 import {
   useLongCorrections,
   type ErrorRef,
@@ -151,12 +150,10 @@ const LongResultsPage = () => {
   }, [showIntroAd])
 
   const { viewport, isScrolling } = useVisiblePages(containerRef, pages.length)
-  const refreshBanner = useBannerRefresh(isScrolling)
   const queue = useCheckQueue({
     viewport,
     isScrolling,
     held: adBlockStatus !== 'clear',
-    onRequestSent: refreshBanner,
   })
   const baseCorrections = useLongCorrections()
 
