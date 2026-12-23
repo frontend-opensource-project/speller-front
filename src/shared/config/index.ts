@@ -6,6 +6,7 @@ export {
   SITE_SHORT_NAME,
   SITE_ALTERNATE_NAMES,
   SITE_URL,
+  EXTENSION_STORE_URL,
   TITLE_TEMPLATE,
 } from './site'
 export {

@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from './popover'
 import { sendPreviousVersionClickedEvent } from '../lib/send-ga-event'
 import { ThemeToggle } from './theme-toggle'
 import { InstallAppButton } from './install-app-button'
+import { InstallExtensionButton } from './install-extension-button'
 
 const Header = () => {
   const handlePreviousVersionClick = (
@@ -42,7 +43,10 @@ const Header = () => {
               </div>
             </div>
           </Link>
-          <InstallAppButton />
+          <div className='flex items-center gap-2'>
+            <InstallAppButton />
+            <InstallExtensionButton />
+          </div>
         </div>
         <div className='hidden items-center gap-4 pc:flex'>
           <Link href='/speller' className={classes.linkButton}>

@@ -17,6 +17,10 @@ import {
 } from '@/shared/lib/send-ga-event'
 import type { InstallPlatform } from '@/shared/lib/analytics-event-types'
 import { Button } from './button'
+import {
+  INSTALL_BUTTON_CLASS,
+  INSTALL_BUTTON_LABEL_CLASS,
+} from './install-button-class'
 import { InstallGuideDialog } from './install-guide-dialog'
 
 const GUIDE_PLATFORM: Record<
@@ -29,7 +33,7 @@ const GUIDE_PLATFORM: Record<
 }
 
 /**
- * 헤더의 앱 설치 버튼. 모바일에서는 아이콘만, PC 에서는 아이콘과 '앱 설치' 문구를 보여 준다.
+ * 헤더의 앱 설치 버튼. 좁은 화면에서는 아이콘만, 넓은 화면에서는 아이콘과 '앱 설치' 문구를 보여 준다.
  *
  * @description
  * - Chromium 계열(Chrome·Edge·삼성 인터넷 등): 브라우저 설치 창을 띄운다. 설치할 수 없으면 숨긴다.
@@ -70,12 +74,12 @@ const InstallAppButton = () => {
     <>
       <Button
         variant='ghost'
-        className='size-8 bg-primary/10 p-0 text-primary ring-1 ring-inset ring-primary/25 hover:bg-primary/15 hover:text-primary dark:bg-primary/20 dark:text-blue-100 dark:ring-blue-300/40 dark:hover:bg-primary/30 dark:hover:text-blue-100 tab:size-9 pc:h-9 pc:w-auto pc:gap-1.5 pc:rounded-full pc:px-3.5 pc:font-semibold'
+        className={INSTALL_BUTTON_CLASS}
         onClick={handleClick}
         aria-label='앱 설치'
       >
         <Download />
-        <span className='hidden pc:inline'>앱 설치</span>
+        <span className={INSTALL_BUTTON_LABEL_CLASS}>앱 설치</span>
       </Button>
       {environment.type !== 'browser' && (
         <InstallGuideDialog
