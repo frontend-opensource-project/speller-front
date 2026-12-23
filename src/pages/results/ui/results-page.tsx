@@ -13,7 +13,12 @@ import { ResultsControl } from './results-control'
 import { ErrorTrackingSection } from './error-tracking-section'
 import { CenterGeniee } from '@/shared/ui/center-geniee'
 import { cn } from '@/shared/lib/tailwind-merge'
-import { reloadAd, GENIEE_IDS } from '@/shared/lib/geniee-ssp'
+import { reloadAdAfterInterval, GENIEE_IDS } from '@/shared/lib/geniee-ssp'
+
+// 쪽을 연달아 넘길 때는 마지막 쪽에서만 광고를 요청한다
+const PAGE_SETTLE_MS = 3000
+// 오버레이 광고를 다시 요청하기까지의 최소 간격
+const OVERLAY_MIN_INTERVAL_MS = 30000
 
 const ResultsPage = () => {
   const router = useRouter()
@@ -25,13 +30,6 @@ const ResultsPage = () => {
   // Pagination 광고 reload용
   const currentPage = Number(searchParams?.get('page')) || 1
   const lastPageRef = useRef(currentPage)
-  const pageChangeTimerRef = useRef<NodeJS.Timeout | null>(null)
-  const breakpointRef = useRef(breakpoint)
-
-  // breakpoint 변경 시 ref 업데이트
-  useEffect(() => {
-    breakpointRef.current = breakpoint
-  }, [breakpoint])
 
   useEffect(() => {
     if (Object.keys(responseMap).length === 0) {
@@ -53,51 +51,19 @@ const ResultsPage = () => {
     }*/
   }, [responseMap, router, breakpoint])
 
-  // Pagination 페이지 변경 시 광고 reload (Debouncing 3초)
+  // 쪽을 넘기고 3초 머물면 하단 오버레이 광고만 reload.
+  // 배너(160x600 · 729x90)는 Geniee 자동 새로고침과 겹치지 않도록 여기서 요청하지 않는다
   useEffect(() => {
-    if (lastPageRef.current !== currentPage) {
-      lastPageRef.current = currentPage
+    if (lastPageRef.current === currentPage) return
+    lastPageRef.current = currentPage
 
-      // 기존 타이머 클리어
-      if (pageChangeTimerRef.current) {
-        clearTimeout(pageChangeTimerRef.current)
-      }
+    const timer = setTimeout(
+      () =>
+        reloadAdAfterInterval(GENIEE_IDS.OVERLAY_ID, OVERLAY_MIN_INTERVAL_MS),
+      PAGE_SETTLE_MS,
+    )
 
-      // 3초 후 광고 reload
-      pageChangeTimerRef.current = setTimeout(() => {
-        console.log(
-          '[ResultsPage] Page settled after 3s, reloading ads for page:',
-          currentPage,
-        )
-
-        // 타이머 실행 시점의 최신 breakpoint 사용
-        const currentBreakpoint = breakpointRef.current
-
-        // FooterGeniee (모든 디바이스)
-        reloadAd(GENIEE_IDS.OVERLAY_ID)
-
-        // breakpoint에 따라 표시되는 광고만 reload
-        if (
-          currentBreakpoint === 'desktop' ||
-          currentBreakpoint === 'desktop-large'
-        ) {
-          // MainGeniee
-          reloadAd(GENIEE_IDS.BANNER_ID_160x600)
-        } else if (
-          currentBreakpoint === 'mobile' ||
-          currentBreakpoint === 'tablet'
-        ) {
-          // CenterGeniee
-          reloadAd(GENIEE_IDS.BANNER_ID_729x90)
-        }
-      }, 3000)
-    }
-
-    return () => {
-      if (pageChangeTimerRef.current) {
-        clearTimeout(pageChangeTimerRef.current)
-      }
-    }
+    return () => clearTimeout(timer)
   }, [currentPage])
 
   if (Object.keys(responseMap).length === 0) {
