@@ -36,7 +36,7 @@ export default async function OpengraphImage() {
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={logoSrc} width={720} height={161} alt='' />
+      <img src={logoSrc} width={720} height={135} alt='' />
       <div style={{ fontSize: 36, color: '#64748b', letterSpacing: -1 }}>
         {SITE_URL.replace('https://', '')}
       </div>

@@ -7,7 +7,7 @@
  *
  * 이 파일을 고치면 CACHE_VERSION 을 올린다. 이전 버전 캐시는 activate 때 지운다.
  */
-const CACHE_VERSION = 'v1'
+const CACHE_VERSION = 'v2'
 const CACHE_NAME = `speller-offline-${CACHE_VERSION}`
 
 // 등록 시 scope 를 basePath 로 지정하므로, scope 에서 basePath 를 얻는다. (운영: '/', 스테이징: '/test_speller/')

@@ -27,7 +27,7 @@ const Header = () => {
         <div className='flex items-center gap-3 tab:gap-4 pc:gap-5'>
           <Link href='/speller'>
             <div className='text-xl font-bold tab:text-2xl'>
-              <div className='relative h-[1.375rem] w-[5.625rem] tab:h-[1.6875rem] tab:w-[7.1875rem] pc:h-[1.6875rem] pc:w-[7.5rem]'>
+              <div className='relative h-[1.375rem] w-[6.75rem] tab:h-[1.6875rem] tab:w-[8.625rem] pc:h-[1.6875rem] pc:w-[7.5rem] min-[1280px]:w-[9rem]'>
                 <Image
                   src='/logo.svg'
                   alt='바른한글 로고'
