@@ -8,13 +8,7 @@ import submittedMobileImage from '../../../../public/submitted_mobile.png'
 import submittedTabImage from '../../../../public/submitted_tab.png'
 import submittedWebImage from '../../../../public/submitted_web.png'
 
-const SubmittedPage = async ({
-  searchParams,
-}: {
-  searchParams: Promise<{ content: string }>
-}) => {
-  const { content } = await searchParams
-
+const SubmittedPage = () => {
   return (
     <ContentLayout className='px-0 tab:px-0 pc:grid-cols-[1fr_35.8rem]'>
       {/* 제출 완료 이미지 */}
@@ -40,7 +34,7 @@ const SubmittedPage = async ({
         {/* 의견 제출 성공 메시지 */}
         <SubmittedSuccessMessage />
         {/* 발송된 문의 내용   */}
-        <SubmittedContent data={content} />
+        <SubmittedContent />
         {/* 다시 제출, 홈 이동 버튼 */}
         <SubmittedControl />
       </div>
