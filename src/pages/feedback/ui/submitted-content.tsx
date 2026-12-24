@@ -1,12 +1,17 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 
 import { Button } from '@/shared/ui/button'
 import { cn } from '@/shared/lib/tailwind-merge'
 import ArrowBottomIcon from '@/shared/ui/icon/icon-arrow-bottom.svg'
+import { readSubmittedContent } from '../lib/submitted-content-storage'
 
-const SubmittedContent = ({ data }: { data: string }) => {
+// 완료 화면에 있는 동안 저장된 내용은 바뀌지 않으므로 구독할 것이 없다
+const subscribe = () => () => {}
+
+const SubmittedContent = () => {
+  const data = useSyncExternalStore(subscribe, readSubmittedContent, () => '')
   const [isExpanded, setIsExpanded] = useState<boolean>(false)
 
   return (

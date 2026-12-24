@@ -1,39 +1,70 @@
 'use client'
 
-import { useActionState, useEffect, useState } from 'react'
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useState,
+  type FormEvent,
+} from 'react'
 import { useRouter } from 'next/navigation'
 
 import { Button } from '@/shared/ui/button'
 import { Label } from '@/shared/ui/label'
 import { TextCounter } from '@/shared/ui/text-counter'
 import { Textarea } from '@/shared/ui/textarea'
+import { toast } from '@/shared/lib/use-toast'
 import { feedbackReportAction } from '../api/feedback-report-action'
+import { saveSubmittedContent } from '../lib/submitted-content-storage'
 import { ContactInfo } from './contact-info'
+
+// 네트워크가 끊기면 액션 호출 자체가 실패한다. 그대로 두면 화면 전체가 오류 화면으로
+// 바뀌어 작성한 내용이 사라지므로, 서버가 돌려준 실패와 같은 값으로 바꾼다
+const submitFeedback: typeof feedbackReportAction = async (
+  prevState,
+  formData,
+) => {
+  try {
+    return await feedbackReportAction(prevState, formData)
+  } catch (error) {
+    return { data: null, error: String(error) }
+  }
+}
 
 const FeedbackForm = () => {
   const router = useRouter()
   const [content, setContent] = useState('')
-  const [state, formAction, isPending] = useActionState(feedbackReportAction, {
+  const [state, formAction, isPending] = useActionState(submitFeedback, {
     data: null,
     error: null,
   })
-  const isButtonDisabled = content.length <= 0 || isPending
+  // 전송에 성공하면 완료 화면으로 넘어가는 동안에도 다시 보내지 못하게 한다
+  const isButtonDisabled = content.length <= 0 || isPending || !!state.data
 
   useEffect(() => {
     if (state.data) {
-      router.push(
-        `/feedback/submitted?content=${encodeURIComponent(state.data)}`,
-      )
+      saveSubmittedContent(state.data)
+      router.push('/feedback/submitted')
     }
 
-    // TODO: Error Boundary 적용
     if (state.error) {
+      toast({
+        variant: 'destructive',
+        description: '문의를 보내지 못했습니다.\n잠시 후 다시 시도해 주세요.',
+      })
       console.error(state.error)
     }
   }, [state, router])
 
+  // form의 action으로 넘기면 전송에 실패해도 React가 입력 내용을 지우므로 직접 호출한다
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    startTransition(() => formAction(formData))
+  }
+
   return (
-    <form className='flex grid-cols-1 flex-col' action={formAction}>
+    <form className='flex grid-cols-1 flex-col' onSubmit={handleSubmit}>
       {/* 문의 내용 */}
       <div className='mt-2 flex flex-col gap-3 pc:mt-[1.125rem] pc:grid pc:grid-cols-[9.25rem_1fr] pc:gap-0'>
         <FormLabel htmlFor='description' label='문의 내용' />
