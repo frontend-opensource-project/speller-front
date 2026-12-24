@@ -56,13 +56,23 @@ export const userReplacePayloadSchema = z.object({
   sentence: z.string(), // 오류 문자열을 포함한 주변 문맥 문자열 (오류 문자열 좌/우)
 })
 
-export const notChangePayloadSchema = z.array(
-  z.object({
-    errorWord: z.string(), // 오류 문자열
-    replaceWord: z.string(), // 1순위 대치어
-    sentence: z.string(), // 오류 문자열을 포함한 주변 문맥 문자열 (오류 문자열 좌/우)
-  }),
-)
+// 한 번에 받을 미수정 로그의 최대 개수
+const NOT_CHANGE_LIMIT = 10000
+
+// 잘못된 항목마다 오류가 쌓여 큰 배열을 검증하면 메모리를 많이 쓴다 (GHSA-mrhx-c7xc-m3w5).
+// 개수를 먼저 확인하고, 넘으면 항목은 검증하지 않는다
+export const notChangePayloadSchema = z
+  .array(z.unknown())
+  .max(NOT_CHANGE_LIMIT)
+  .pipe(
+    z.array(
+      z.object({
+        errorWord: z.string(), // 오류 문자열
+        replaceWord: z.string(), // 1순위 대치어
+        sentence: z.string(), // 오류 문자열을 포함한 주변 문맥 문자열 (오류 문자열 좌/우)
+      }),
+    ),
+  )
 
 export type ErrorInfo = z.infer<typeof errorInfoSchema>
 export type CorrectInfo = z.infer<typeof correctInfoSchema>
