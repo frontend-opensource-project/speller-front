@@ -33,4 +33,13 @@ const PersistGateProvider = ({ children }: { children: React.ReactNode }) => {
   )
 }
 
+// 긴글 모드 상태는 바뀐 항목을 1초에 하나씩 모아 저장하므로 검사 직후에는 몇 초가 걸린다.
+// 그 사이 새로고침해도 결과를 잃지 않도록, 화면을 떠나거나 가릴 때 남은 항목을 바로 저장한다
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => persistor.flush())
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') persistor.flush()
+  })
+}
+
 export { ReduxProvider, PersistGateProvider }
