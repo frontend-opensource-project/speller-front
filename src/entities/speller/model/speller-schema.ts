@@ -50,9 +50,25 @@ export const clickReplacePayloadSchema = z.object({
   wordList: z.string(), // 교정 대치어들 문자열 ('|'로 구분됨)
 })
 
+export const userReplacePayloadSchema = z.object({
+  errorWord: z.string(), // 오류 문자열
+  replaceWord: z.string(), // 사용자가 입력한 대치어
+  sentence: z.string(), // 오류 문자열을 포함한 주변 문맥 문자열 (오류 문자열 좌/우)
+})
+
+export const notChangePayloadSchema = z.array(
+  z.object({
+    errorWord: z.string(), // 오류 문자열
+    replaceWord: z.string(), // 1순위 대치어
+    sentence: z.string(), // 오류 문자열을 포함한 주변 문맥 문자열 (오류 문자열 좌/우)
+  }),
+)
+
 export type ErrorInfo = z.infer<typeof errorInfoSchema>
 export type CorrectInfo = z.infer<typeof correctInfoSchema>
 export type CheckPayload = z.infer<typeof checkPayloadSchema>
 export type CheckResponse = z.infer<typeof checkResponseSchema>
 export type ClickReplacePayload = z.infer<typeof clickReplacePayloadSchema>
+export type UserReplacePayload = z.infer<typeof userReplacePayloadSchema>
+export type NotChangePayload = z.infer<typeof notChangePayloadSchema>
 export type ServerErrorBody = z.infer<typeof serverErrorBodySchema>

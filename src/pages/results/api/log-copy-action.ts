@@ -1,11 +1,16 @@
 'use server'
 
-import { NotChangePayload, SpellerApi } from '@/entities/speller'
+import {
+  SpellerApi,
+  notChangePayloadSchema,
+  type NotChangePayload,
+} from '@/entities/speller'
 import axios from 'axios'
 
 export const logCopyAction = async (payload: NotChangePayload) => {
   try {
-    await SpellerApi.notChange(payload)
+    const validatedPayload = notChangePayloadSchema.parse(payload)
+    await SpellerApi.notChange(validatedPayload)
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
       throw new Error(error.message)

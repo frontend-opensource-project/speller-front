@@ -1,11 +1,16 @@
 'use server'
 
-import { SpellerApi, type UserReplacePayload } from '@/entities/speller'
+import {
+  SpellerApi,
+  userReplacePayloadSchema,
+  type UserReplacePayload,
+} from '@/entities/speller'
 import axios from 'axios'
 
 export const logUserReplaceAction = async (payload: UserReplacePayload) => {
   try {
-    await SpellerApi.logUserReplace(payload)
+    const validatedPayload = userReplacePayloadSchema.parse(payload)
+    await SpellerApi.logUserReplace(validatedPayload)
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
       throw new Error(error.message)

@@ -1,12 +1,16 @@
 'use server'
 
 import axios from 'axios'
-import { BugReportPayload } from '../model/report-interface'
+import {
+  bugReportPayloadSchema,
+  type BugReportPayload,
+} from '../model/report-schema'
 import { ReportApi } from './report-service'
 
 export const sendReportAction = async (payload: BugReportPayload) => {
   try {
-    await ReportApi.sendReport(payload)
+    const validatedPayload = bugReportPayloadSchema.parse(payload)
+    await ReportApi.sendReport(validatedPayload)
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
       throw new Error(error.message)
