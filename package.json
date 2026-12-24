@@ -13,6 +13,8 @@
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "prepare": "husky"
   },
   "dependencies": {
@@ -60,7 +62,7 @@
     "@tailwindcss/container-queries": "^0.1.1",
     "@types/he": "^1.2.3",
     "@types/mssql": "^9.1.9",
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@types/redux-persist": "^4.3.1",
@@ -74,7 +76,8 @@
     "prettier-plugin-tailwindcss": "^0.6.9",
     "steiger": "^0.5.5",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "next": {
