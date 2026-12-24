@@ -48,7 +48,8 @@ const Header = () => {
             <InstallExtensionButton />
           </div>
         </div>
-        <div className='hidden items-center gap-4 pc:flex'>
+        {/* 1280px 보다 좁으면 메뉴가 두 줄로 꺾이지 않도록 간격과 여백을 줄인다 */}
+        <div className='hidden items-center gap-1 whitespace-nowrap pc:flex min-[1280px]:gap-4'>
           <Link href='/speller' className={classes.linkButton}>
             처음으로
           </Link>
@@ -76,7 +77,7 @@ const Header = () => {
           </Link>
           <a
             href='#'
-            className='hidden rounded-lg border border-[#B8B8BE] p-3 font-semibold !leading-none text-slate-500 hover:bg-accent dark:border-dark-border dark:text-dark-text dark:hover:bg-dark-elevated tab:inline-flex tab:text-xl pc:text-base'
+            className='mx-1 hidden rounded-lg border border-[#B8B8BE] p-3 font-semibold !leading-none text-slate-500 hover:bg-accent dark:border-dark-border dark:text-dark-text dark:hover:bg-dark-elevated tab:inline-flex tab:text-xl pc:text-base min-[1280px]:mx-0'
             onClick={handlePreviousVersionClick}
           >
             이전 버전 사용하기
@@ -162,7 +163,7 @@ const Header = () => {
 
 const classes = {
   linkButton:
-    'rounded-md p-[0.625rem_0.75rem] font-semibold !leading-none hover:bg-accent dark:text-dark-text dark:hover:bg-dark-elevated tab:inline-flex pc:text-xl',
+    'rounded-md px-2 py-2.5 font-semibold !leading-none hover:bg-accent dark:text-dark-text dark:hover:bg-dark-elevated tab:inline-flex pc:text-xl min-[1280px]:px-3',
   popoverButton:
     'flex items-center gap-2 border-b border-slate-200 px-2 py-2.5 pr-3 text-sm leading-none group-hover:text-primary dark:border-dark-border dark:text-dark-text tab:text-base',
   popoverIcon:
