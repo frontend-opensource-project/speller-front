@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { Button } from './button'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
 import { sendPreviousVersionClickedEvent } from '../lib/send-ga-event'
+import { AD_FREE } from '../config/feature'
+import { SITE_URL } from '../config/site'
 import { ThemeToggle } from './theme-toggle'
 import { InstallAppButton } from './install-app-button'
 import { InstallExtensionButton } from './install-extension-button'
@@ -62,19 +64,22 @@ const Header = () => {
           <Link href='/guide' className={classes.linkButton}>
             사용법
           </Link>
-          <Link href='/qa-board' className={classes.linkButton}>
-            묻고 답하기
-          </Link>
+          {!AD_FREE && (
+            <Link href='/qa-board' className={classes.linkButton}>
+              묻고 답하기
+            </Link>
+          )}
           <Link href='/feedback' className={classes.linkButton}>
             문의하기
           </Link>
-          <Link
-            href='/urimal/urimal_new/'
+          {/* 이 앱 바깥의 페이지라 basePath 가 붙지 않도록 전체 주소를 쓴다 */}
+          <a
+            href={`${SITE_URL}/urimal/urimal_new/`}
             className={classes.linkButton}
             target='_blank'
           >
             우리말배움터↗️
-          </Link>
+          </a>
           <a
             href='#'
             className='mx-1 hidden rounded-lg border border-[#B8B8BE] p-3 font-semibold !leading-none text-slate-500 hover:bg-accent dark:border-dark-border dark:text-dark-text dark:hover:bg-dark-elevated tab:inline-flex tab:text-xl pc:text-base min-[1280px]:mx-0'
@@ -125,14 +130,16 @@ const Header = () => {
                   사용법
                 </Link>
               </li>
-              <li className='group'>
-                <Link href='/qa-board' className={classes.popoverButton}>
-                  <i
-                    className={`${classes.popoverIcon} bg-icon-question group-hover:bg-icon-question-white`}
-                  />
-                  묻고 답하기
-                </Link>
-              </li>
+              {!AD_FREE && (
+                <li className='group'>
+                  <Link href='/qa-board' className={classes.popoverButton}>
+                    <i
+                      className={`${classes.popoverIcon} bg-icon-question group-hover:bg-icon-question-white`}
+                    />
+                    묻고 답하기
+                  </Link>
+                </li>
+              )}
               <li className='group'>
                 <Link href='/feedback' className={classes.popoverButton}>
                   <i
