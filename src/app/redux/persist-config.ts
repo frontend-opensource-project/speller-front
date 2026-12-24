@@ -29,7 +29,8 @@ const pendingPagesTransform = createTransform<
   { whitelist: ['pages'] },
 )
 
-// 긴글 모드는 원고가 길어 교정할 때마다 전체를 직렬화하지 않도록 1초 간격으로 묶어 쓴다
+// 긴글 모드는 원고가 길어 교정할 때마다 전체를 직렬화하지 않도록 묶어 쓴다.
+// throttle은 항목(key) 하나를 처리하는 간격이라, 여러 항목이 바뀌면 그 수만큼 초가 걸린다
 const longCheckPersistConfig: PersistConfig<LongCheckState> = {
   key: 'longCheck',
   storage: storage,
