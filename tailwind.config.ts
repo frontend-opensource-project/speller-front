@@ -5,6 +5,10 @@ export const TABLET = 726
 export const DESKTOP = 1024
 export const LARGE_DESKTOP = 1377
 
+// CSS 의 url() 에는 basePath 가 자동으로 붙지 않으므로 직접 붙인다. (스테이징: '/test_speller')
+const publicUrl = (path: string) =>
+  `url('${process.env.NEXT_BASE_PATH || ''}${path}')`
+
 export default {
   darkMode: ['class'],
   content: [
@@ -110,18 +114,18 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       backgroundImage: {
-        'chevron-down': "url('/icon/chevron-down.svg')",
-        'icon-circle-arrow': "url('/icon/icon-circle-arrow.svg')",
-        'icon-history-back': "url('/icon/icon-history-back.svg')",
-        'icon-history-back-white': "url('/icon/icon-history-back-w.svg')",
-        'icon-info': "url('/icon/icon-info.svg')",
-        'icon-info-white': "url('/icon/icon-info-w.svg')",
-        'icon-menu': "url('/icon/icon-menu.svg')",
-        'icon-pencil': "url('/icon/icon-pencil.svg')",
-        'icon-question': "url('/icon/icon-question.svg')",
-        'icon-question-white': "url('/icon/icon-question-w.svg')",
-        'icon-send': "url('/icon/icon-send.svg')",
-        close: "url('/close.svg')",
+        'chevron-down': publicUrl('/icon/chevron-down.svg'),
+        'icon-circle-arrow': publicUrl('/icon/icon-circle-arrow.svg'),
+        'icon-history-back': publicUrl('/icon/icon-history-back.svg'),
+        'icon-history-back-white': publicUrl('/icon/icon-history-back-w.svg'),
+        'icon-info': publicUrl('/icon/icon-info.svg'),
+        'icon-info-white': publicUrl('/icon/icon-info-w.svg'),
+        'icon-menu': publicUrl('/icon/icon-menu.svg'),
+        'icon-pencil': publicUrl('/icon/icon-pencil.svg'),
+        'icon-question': publicUrl('/icon/icon-question.svg'),
+        'icon-question-white': publicUrl('/icon/icon-question-w.svg'),
+        'icon-send': publicUrl('/icon/icon-send.svg'),
+        close: publicUrl('/close.svg'),
       },
       fontFamily: {
         pretendard: ['var(--font-pretendard)'],

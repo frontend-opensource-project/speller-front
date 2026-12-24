@@ -53,10 +53,8 @@ const nextConfig: NextConfig = {
       },
     ]
   },
-  images: {
-    // 👇 basePath 값이 있으면(true) 최적화를 끄고, 없으면(false) 켭니다.
-    unoptimized: !!basePath,
-  },
+  // 5. basePath 가 있으면 최적화를 끄고 경로에 basePath 만 붙이는 로더를 쓴다. 없으면 기본 최적화를 쓴다.
+  images: basePath ? { loader: 'custom', loaderFile: './image-loader.ts' } : {},
   webpack: config => {
     config.module.rules.push({
       test: /\.svg$/,
