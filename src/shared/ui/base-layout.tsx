@@ -3,7 +3,7 @@
 import { FC, PropsWithChildren, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
-import { LONG_MODE_ENABLED } from '../config/feature'
+import { AD_FREE, LONG_MODE_ENABLED } from '../config/feature'
 import { ROUTES } from '../config/routes'
 import { cn } from '../lib/tailwind-merge'
 import { removeOverlayAd } from '../lib/geniee-ssp'
@@ -25,14 +25,14 @@ const BaseLayout: FC<PropsWithChildren> = ({ children }) => {
 
   // 다른 페이지에서 띄운 하단 오버레이 광고가 남아 있으면 걷어 낸다
   useEffect(() => {
-    if (isFitScreen) removeOverlayAd()
+    if (isFitScreen && !AD_FREE) removeOverlayAd()
   }, [isFitScreen])
 
   return (
     <div
       className={cn(
         'grid min-h-screen grid-rows-[auto_1fr_auto] bg-slate-200 dark:bg-dark-base pc:bg-background',
-        isFitScreen && 'h-dvh grid-rows-[auto_minmax(0,1fr)]',
+        isFitScreen && 'h-dvh grid-rows-[auto_minmax(0,1fr)_auto]',
       )}
     >
       <Header />
@@ -45,9 +45,9 @@ const BaseLayout: FC<PropsWithChildren> = ({ children }) => {
         {/* 레이아웃 쉬프트 방지 */}
         <div className='flex h-full flex-1'>{children}</div>
         {/* 광고 영역 */}
-        <MainGeniee compact={isFitScreen} />
+        {!AD_FREE && <MainGeniee compact={isFitScreen} />}
       </div>
-      {!isFitScreen && <Footer />}
+      <Footer compact={isFitScreen} />
     </div>
   )
 }

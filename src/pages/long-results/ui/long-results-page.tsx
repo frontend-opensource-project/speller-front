@@ -16,7 +16,7 @@ import {
 } from '@/entities/speller'
 import { useAppDispatch, useAppSelector } from '@/shared/lib/use-redux'
 import { ContentLayout } from '@/shared/ui/content-layout'
-import { NORMAL_CHECK_QUERY } from '@/shared/config'
+import { AD_FREE, NORMAL_CHECK_QUERY } from '@/shared/config'
 import {
   sendBulkCorrectionAppliedEvent,
   sendLongCheckCheckAllClickedEvent,
@@ -117,7 +117,8 @@ const LongResultsPage = () => {
   const [showIntroAd] = useState(
     () => !!originalText && shouldShowIntro(checkId),
   )
-  const [isIntroOpen, setIsIntroOpen] = useState(showIntroAd)
+  // 안내창은 전면 광고와 함께 보여 주는 것이라 광고 없는 버전에서는 띄우지 않는다
+  const [isIntroOpen, setIsIntroOpen] = useState(showIntroAd && !AD_FREE)
   // 광고 차단이면 검사 중 안내창 대신 광고 차단 안내를 띄우고 일반 모드로만 넘어가게 한다.
   // 새로고침으로 넘어가지 않도록 새 검사가 아니어도 띄운다.
   // 확인이 끝나기 전 · 차단 중에는 구간 검사를 보내지 않는다
@@ -638,7 +639,7 @@ const LongResultsPage = () => {
         open={isAdblockNoticeOpen}
         onNormalCheck={handleNormalCheck}
       />
-      {showIntroAd && <LongInterstitial />}
+      {showIntroAd && !AD_FREE && <LongInterstitial />}
       <div aria-live='polite' className='sr-only'>
         {announcement}
       </div>

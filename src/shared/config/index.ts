@@ -17,4 +17,4 @@ export {
   dynamicSeoMetadata,
   type SiteRoute,
 } from './routes'
-export { LONG_MODE_ENABLED, NORMAL_CHECK_QUERY } from './feature'
+export { AD_FREE, LONG_MODE_ENABLED, NORMAL_CHECK_QUERY } from './feature'

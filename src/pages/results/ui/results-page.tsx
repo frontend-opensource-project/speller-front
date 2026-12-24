@@ -12,6 +12,7 @@ import { CorrectionContent } from './correction-content'
 import { ResultsControl } from './results-control'
 import { ErrorTrackingSection } from './error-tracking-section'
 import { CenterGeniee } from '@/shared/ui/center-geniee'
+import { AD_FREE } from '@/shared/config'
 import { cn } from '@/shared/lib/tailwind-merge'
 import { reloadAdAfterInterval, GENIEE_IDS } from '@/shared/lib/geniee-ssp'
 
@@ -54,7 +55,7 @@ const ResultsPage = () => {
   // 쪽을 넘기고 3초 머물면 하단 오버레이 광고만 reload.
   // 배너(160x600 · 729x90)는 Geniee 자동 새로고침과 겹치지 않도록 여기서 요청하지 않는다
   useEffect(() => {
-    if (lastPageRef.current === currentPage) return
+    if (AD_FREE || lastPageRef.current === currentPage) return
     lastPageRef.current = currentPage
 
     const timer = setTimeout(
@@ -89,7 +90,7 @@ const ResultsPage = () => {
             {/* 글자수 & 돌아가기, 복사하기 버튼 */}
             <ResultsControl />
           </div>
-          <CenterGeniee includeDevice={['mobile', 'tablet']} />
+          {!AD_FREE && <CenterGeniee includeDevice={['mobile', 'tablet']} />}
           {/* 맞춤법/문법 오류 */}
           <div
             className={cn(

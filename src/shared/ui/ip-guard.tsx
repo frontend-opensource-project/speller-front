@@ -3,6 +3,7 @@
 import { ReactElement } from 'react'
 
 import { checkIpAllowed } from '../api'
+import { AD_FREE } from '../config/feature'
 import { AccessDeniedMessage } from './ip-access-feedback'
 import { getClientIpByHeader } from '../lib/get-client-ip-by-header'
 import { ClientIpGuard } from './client-ip-guard'
@@ -14,7 +15,8 @@ interface ServerIpGuardProps {
 const isDev = process.env.NODE_ENV === 'development'
 
 const IpGuard = async ({ children }: ServerIpGuardProps) => {
-  if (isDev) {
+  // 광고 없는 버전은 유료 사용자용이라 IP 로 막지 않는다
+  if (isDev || AD_FREE) {
     return children
   }
 
