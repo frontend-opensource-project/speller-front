@@ -2,16 +2,13 @@ import { AxiosRequestConfig, AxiosResponse } from 'axios'
 
 import { Client } from '@/shared/api'
 import { ENDPOINT } from '@/shared/config'
-import {
-  NotChangePayload,
-  SpellerService,
-  UserReplacePayload,
-  VersionResponse,
-} from '../model/speller-interface'
+import { SpellerService, VersionResponse } from '../model/speller-interface'
 import {
   CheckPayload,
   CheckResponse,
   ClickReplacePayload,
+  NotChangePayload,
+  UserReplacePayload,
 } from '../model/speller-schema'
 
 class SpellerApiService implements SpellerService {

@@ -27,20 +27,20 @@ export {
 } from './lib/long-check-text'
 export { getTextMethodColor, getBgMethodColor } from './lib/get-method-color'
 export { parseCandidateWords } from './lib/parse-candidate-words'
-export type {
-  UserReplacePayload,
-  NotChangePayload,
-} from './model/speller-interface'
 export {
   CorrectMethodEnum,
   checkPayloadSchema,
   checkResponseSchema,
   clickReplacePayloadSchema,
+  userReplacePayloadSchema,
+  notChangePayloadSchema,
   type ErrorInfo,
   type CorrectInfo,
   type CheckPayload,
   type CheckResponse,
   type ClickReplacePayload,
+  type UserReplacePayload,
+  type NotChangePayload,
 } from './model/speller-schema'
 export {
   SpellerRefsProvider,

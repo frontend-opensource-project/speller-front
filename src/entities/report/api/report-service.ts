@@ -1,6 +1,7 @@
 import { Client } from '@/shared/api'
 import { ENDPOINT } from '@/shared/config'
-import { BugReportPayload, ReportService } from '../model/report-interface'
+import type { ReportService } from '../model/report-interface'
+import type { BugReportPayload } from '../model/report-schema'
 
 class ReportApiService implements ReportService {
   readonly #client: Client

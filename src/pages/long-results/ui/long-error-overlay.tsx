@@ -408,7 +408,7 @@ const LongErrorOverlay = ({
             />
             <button
               type='button'
-              disabled={!comment}
+              disabled={!comment.trim()}
               onClick={handleReport}
               className={cn(PRIMARY_BUTTON, 'h-[38px] text-[15px]')}
             >
