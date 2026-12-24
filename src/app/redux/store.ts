@@ -30,6 +30,9 @@ const store = configureStore({
     }),
 })
 
+// 세션 복원을 시작하기 전의 상태. 서버가 그린 화면과 같다
+const initialState = store.getState()
+
 const persistor = persistStore(store)
 
-export { store, persistor }
+export { store, persistor, initialState }
