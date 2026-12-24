@@ -1,8 +1,6 @@
 import 'overlayscrollbars/overlayscrollbars.css'
 import './styles/globals.css'
 
-import localFont from 'next/font/local'
-
 import { Toaster } from '@/shared/ui/toaster'
 import { GoogleAnalyticsScript } from '@/shared/lib/google-analytics-script'
 import { ServiceWorkerRegistration } from '@/shared/lib/service-worker-registration'
@@ -12,13 +10,7 @@ import { ThemeProvider } from '@/shared/ui/theme-provider'
 import { WebSiteJsonLd } from '@/shared/ui/json-ld'
 import { INSTALL_PROMPT_CAPTURE_SCRIPT } from '@/shared/lib/install-prompt-script'
 import { AD_FREE } from '@/shared/config'
-
-const pretendard = localFont({
-  src: './font/pretendard-variable.woff2',
-  display: 'swap',
-  weight: '45 920',
-  variable: '--font-pretendard',
-})
+import { pretendard } from './font'
 
 /** Geniee Wrapper Head Tag */
 const GenieeHeadTags = () => (
