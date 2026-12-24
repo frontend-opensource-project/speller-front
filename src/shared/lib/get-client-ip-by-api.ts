@@ -4,11 +4,14 @@ import { ClientIpResult, IpSchema } from '../api'
 
 const IPIFY_API = {
   url: 'https://api.ipify.org?format=json',
+  timeoutMs: 3_000, // 응답이 없으면 '접속 상태 확인 중' 화면에 멈추므로 기다리는 시간을 제한한다
 }
 
 const getClientIpByApi = async (): Promise<ClientIpResult> => {
   try {
-    const response = await fetch(IPIFY_API.url)
+    const response = await fetch(IPIFY_API.url, {
+      signal: AbortSignal.timeout(IPIFY_API.timeoutMs),
+    })
 
     if (!response.ok) {
       throw new Error(`Failed to fetch IP: ${response.statusText}`)
