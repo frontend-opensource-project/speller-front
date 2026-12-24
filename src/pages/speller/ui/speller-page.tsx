@@ -19,7 +19,7 @@ import {
 import type { RecentNotice } from '@/entities/notice'
 import { ContentLayout } from '@/shared/ui/content-layout'
 import { LONG_MODE_ENABLED, NORMAL_CHECK_QUERY } from '@/shared/config'
-import { useAppDispatch } from '@/shared/lib/use-redux'
+import { useAppDispatch, usePersistRehydrated } from '@/shared/lib/use-redux'
 import { useBreakpoint } from '@/shared/lib/use-break-point'
 import { getBreakpoint } from '@/shared/lib/get-break-point'
 import {
@@ -144,9 +144,12 @@ const SpellerPage = ({ recentNotices = [] }: SpellerPageProps) => {
     textInputRef.current?.focusAt(longParagraphStartRef.current)
 
   // 긴글 화면에서 '일반 모드에서 검사'로 넘어온 경우: 긴글 모드를 건너뛰고 한 번 검사한다.
-  // 개발 모드에서 effect가 두 번 돌아도 요청은 한 번만 보낸다
+  // 개발 모드에서 effect가 두 번 돌아도 요청은 한 번만 보낸다.
+  // 새로고침으로 들어오면 원문이 복원된 뒤에 검사한다
+  const isRehydrated = usePersistRehydrated()
   const normalCheckRequestedRef = useRef(false)
   useEffect(() => {
+    if (!isRehydrated) return
     const params = new URLSearchParams(window.location.search)
     if (!params.has(NORMAL_CHECK_QUERY)) return
     router.replace('/speller')
@@ -155,7 +158,7 @@ const SpellerPage = ({ recentNotices = [] }: SpellerPageProps) => {
     runNormalCheck()
     // 들어올 때 한 번만 본다
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [isRehydrated])
 
   // 검사하기 단축키 설정
   useKeyCombination({
