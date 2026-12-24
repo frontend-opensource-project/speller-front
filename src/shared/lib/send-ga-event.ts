@@ -23,6 +23,7 @@ import {
   ButtonType,
   AppInstallClickedParams,
   AppInstallPromptResultParams,
+  ExtensionInstallClickedParams,
   InstallPlatform,
   LongModeSuggestedParams,
   LongModeEnteredParams,
@@ -119,6 +120,10 @@ const GAEvents: GAEventTrackerMap = {
   appInstallPromptResult: createTracker<AppInstallPromptResultParams>(
     GA_EVENT_TYPE.EVENT,
     GA_ACTIONS.APP_INSTALL_PROMPT_RESULT,
+  ),
+  extensionInstallClicked: createTracker<ExtensionInstallClickedParams>(
+    GA_EVENT_TYPE.EVENT,
+    GA_ACTIONS.EXTENSION_INSTALL_CLICKED,
   ),
   longModeSuggested: createTracker<LongModeSuggestedParams>(
     GA_EVENT_TYPE.EVENT,
@@ -480,6 +485,13 @@ export const sendAppInstallPromptResultEvent = (
   outcome: AppInstallPromptResultParams['outcome'],
 ) => {
   GAEvents.appInstallPromptResult({ outcome })
+}
+
+/**
+ * 헤더의 확장 설치 버튼 클릭 시 GA 이벤트를 전송합니다.
+ */
+export const sendExtensionInstallClickedEvent = () => {
+  GAEvents.extensionInstallClicked({ method: 'button' })
 }
 
 /**

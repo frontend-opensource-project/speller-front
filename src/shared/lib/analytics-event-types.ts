@@ -16,6 +16,7 @@ export const GA_ACTIONS = {
   BUTTON_CLICKED: 'button_clicked',
   APP_INSTALL_CLICKED: 'app_install_clicked',
   APP_INSTALL_PROMPT_RESULT: 'app_install_prompt_result',
+  EXTENSION_INSTALL_CLICKED: 'extension_install_clicked',
   // 긴글 모드 (계획서 §4.2)
   LONG_MODE_SUGGESTED: 'long_mode_suggested',
   LONG_MODE_ENTERED: 'long_mode_entered',
@@ -192,6 +193,10 @@ export const AppInstallPromptResultSchema = z.object({
   outcome: z.enum(['accepted', 'dismissed']),
 })
 
+export const ExtensionInstallClickedSchema = z.object({
+  method: z.enum(METHOD),
+})
+
 export const LongModeSuggestedSchema = z.object({
   text_length: z.number(),
   predicted_page_cnt: z.number(),
@@ -263,6 +268,9 @@ export type AppInstallClickedParams = z.infer<typeof AppInstallClickedSchema>
 export type AppInstallPromptResultParams = z.infer<
   typeof AppInstallPromptResultSchema
 >
+export type ExtensionInstallClickedParams = z.infer<
+  typeof ExtensionInstallClickedSchema
+>
 
 export type LongModeSuggestedParams = z.infer<typeof LongModeSuggestedSchema>
 export type LongModeEnteredParams = z.infer<typeof LongModeEnteredSchema>
@@ -294,6 +302,7 @@ type GAEventMap = {
   buttonClicked: z.infer<typeof ButtonClickedSchema>
   appInstallClicked: z.infer<typeof AppInstallClickedSchema>
   appInstallPromptResult: z.infer<typeof AppInstallPromptResultSchema>
+  extensionInstallClicked: z.infer<typeof ExtensionInstallClickedSchema>
   longModeSuggested: LongModeSuggestedParams
   longModeEntered: LongModeEnteredParams
   longCheckCompleted: LongCheckCompletedParams

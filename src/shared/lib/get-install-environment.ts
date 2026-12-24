@@ -67,4 +67,13 @@ const getInstallEnvironment = (): InstallEnvironment => {
   return { type: 'browser' }
 }
 
-export { getInstallEnvironment }
+/**
+ * 크롬 웹 스토어의 확장 프로그램을 설치할 수 있는 환경인지 여부.
+ * PC 의 크롬 계열 브라우저(크롬·엣지·웨일·삼성 인터넷 등)만 해당한다.
+ */
+const canInstallExtension = () => {
+  const ua = navigator.userAgent
+  return /Chrome\//.test(ua) && !/Android|Mobile/.test(ua)
+}
+
+export { getInstallEnvironment, canInstallExtension }

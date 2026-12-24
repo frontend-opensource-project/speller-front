@@ -19,6 +19,10 @@ export const SITE_ALTERNATE_NAMES = [
 /** 사이트 대표 URL (마지막 슬래시 없음) */
 export const SITE_URL = 'https://nara-speller.co.kr'
 
+/** 바른한글 확장 프로그램 설치 페이지 (크롬 웹 스토어) */
+export const EXTENSION_STORE_URL =
+  'https://chromewebstore.google.com/detail/%EB%B0%94%EB%A5%B8%ED%95%9C%EA%B8%80/jdbnkhiboghpphhclbkiolgfndecndah'
+
 /** 하위 페이지 title 템플릿. 예) `소개 - 바른한글(구 한국어 맞춤법/문법 검사기)` */
 export const TITLE_TEMPLATE = `%s - ${SITE_NAME}`
 
