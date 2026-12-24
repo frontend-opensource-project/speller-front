@@ -48,8 +48,9 @@ const ErrorInfoSection = <T extends HTMLDivElement>({
     })
   }
 
+  // 수정하기 전 상태로 돌린다. 교정 문서의 오류 색과 추천 단어도 다시 나온다
   const handleRevert = () => {
-    updateCorrectInfo({ ...errorInfo, crtStr: orgStr })
+    updateCorrectInfo({ ...errorInfo, crtStr: undefined })
     sendCorrectionWordClickedEvent({
       sectionType: 'correction_item',
       wordTextType: 'suggested',

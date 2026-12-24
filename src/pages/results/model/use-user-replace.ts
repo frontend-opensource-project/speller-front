@@ -26,7 +26,11 @@ export const useUserReplace = ({ handleClose }: useUserReplaceParams) => {
   }
 
   const handleEdit = async () => {
-    updateCorrectInfo({ ...errInfo[selectedErrIdx], crtStr: value })
+    updateCorrectInfo({
+      ...errInfo[selectedErrIdx],
+      // 원문을 그대로 다시 입력하면 수정을 취소한 것으로 본다
+      crtStr: value === errorWord ? undefined : value,
+    })
 
     try {
       await logUserReplaceAction({
