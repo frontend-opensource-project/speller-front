@@ -7,6 +7,9 @@ import { cn } from '@/shared/lib/tailwind-merge'
 
 const linkClass = 'font-semibold text-primary hover:underline'
 
+// <img> 의 src 에는 basePath 가 자동으로 붙지 않으므로 직접 붙인다. (스테이징: '/test_speller')
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || ''
+
 /**
  * 마크다운을 사이트 테마에 맞춰 렌더하는 재사용 컴포넌트.
  *
@@ -52,6 +55,19 @@ const staticComponents: Components = {
     <blockquote className='my-4 border-l-4 border-slate-200 pl-4 text-slate-500 dark:border-dark-border dark:text-dark-subtle'>
       {children}
     </blockquote>
+  ),
+  img: ({ src, alt = '' }) => (
+    // 공지마다 크기가 다른 public 이미지를 쓰므로, 크기를 미리 알아야 하는 next/image 대신 img 를 쓴다.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={
+        typeof src === 'string' && src.startsWith('/')
+          ? `${BASE_PATH}${src}`
+          : src
+      }
+      alt={alt}
+      className='my-5 h-auto w-full rounded-lg border border-slate-200 dark:border-dark-border'
+    />
   ),
 }
 
