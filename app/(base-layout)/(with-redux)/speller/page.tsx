@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { ROUTES, SITE_NAME, seoMetadata } from '@/shared/config'
+import { connection } from 'next/server'
+import { AD_FREE, ROUTES, SITE_NAME, seoMetadata } from '@/shared/config'
 import { SpellerAppJsonLd } from '@/shared/ui/json-ld'
 import { SpellerPage } from '@/pages/speller'
 import { getRecentNotices } from '@/entities/notice'
@@ -41,11 +42,15 @@ export const metadata: Metadata = {
 }
 
 const Page = async () => {
+  // 최근 공지가 빌드할 때의 내용으로 굳지 않도록 요청마다 그린다
+  // (광고 없는 버전은 IP 를 확인하지 않아 이 줄이 없으면 정적 페이지가 된다)
+  await connection()
   const recentNotices = await getRecentNotices()
 
   return (
     <>
-      <SpellerAppJsonLd />
+      {/* '무료'로 소개하는 검색용 정보라 광고 없는 버전에는 넣지 않는다 */}
+      {!AD_FREE && <SpellerAppJsonLd />}
       <SpellerPage recentNotices={recentNotices} />
     </>
   )

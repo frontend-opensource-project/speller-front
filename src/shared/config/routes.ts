@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { AD_FREE } from './feature'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_SHORT_NAME, SITE_URL } from './site'
 
 export interface SiteRoute {
@@ -155,6 +156,7 @@ const TWITTER_BASE = {
  * 페이지 metadata 에 넣을 canonical / robots / Open Graph 를 경로 정의에서 만들어 준다.
  *
  * @description
+ * 광고 없는 버전은 유료 사용자 전용이라 모든 페이지를 noindex 로 둔다.
  * noindex 페이지에는 canonical 을 넣지 않는다. '색인하지 마라'와 '이 URL 이 대표다'는
  * 서로 모순되는 신호라 구글이 의도와 다르게 해석할 수 있다.
  */
@@ -169,6 +171,7 @@ export const seoMetadata = (
   Metadata,
   'alternates' | 'description' | 'openGraph' | 'robots' | 'twitter'
 > => {
+  const index = route.index && !AD_FREE
   // trailingSlash 설정에 맞춰 쿼리 앞에 슬래시를 붙인다.
   const url = query
     ? `${SITE_URL}${route.path}/${query}`
@@ -176,11 +179,11 @@ export const seoMetadata = (
 
   return {
     ...(route.description && { description: route.description }),
-    ...(route.index && {
+    ...(index && {
       alternates: { canonical: url },
     }),
     robots: {
-      index: route.index,
+      index,
       follow: true,
     },
     openGraph: {
@@ -216,8 +219,8 @@ export const dynamicSeoMetadata = ({
 
   return {
     ...(description && { description }),
-    alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    ...(!AD_FREE && { alternates: { canonical: url } }),
+    robots: { index: !AD_FREE, follow: true },
     openGraph: {
       ...OPEN_GRAPH_BASE,
       url,
