@@ -69,11 +69,18 @@ export function NoticeDialog() {
       >
         <DialogTitle className='sr-only'>{notice.title}</DialogTitle>
         <Image
-          src='/favicon.svg'
+          src='/logo-notice.svg'
           alt='바른한글 로고'
-          width={34}
-          height={34}
-          className='size-[1.5rem] tab:size-[1.75rem] pc:size-[2.125rem]'
+          width={44}
+          height={30}
+          className='dark:hidden'
+        />
+        <Image
+          src='/logo-notice-dark.svg'
+          alt='바른한글 로고'
+          width={44}
+          height={30}
+          className='hidden dark:block'
         />
         <div className='tracking-tight'>
           <h2 className='text-[1.75rem] tab:mt-1 tab:text-4xl pc:mt-2 pc:text-[2.75rem]'>
