@@ -7,12 +7,17 @@ import {
   checkText,
   CHECK_ERROR_MESSAGE,
   NORMAL_PAGE_SIZE,
+  type CheckError,
   type SpellerState,
   useSpeller,
   useSpellerRefs,
 } from '@/entities/speller'
 import { Spinner } from '@/shared/ui/spinner'
 import { toast } from '@/shared/lib/use-toast'
+
+type FetchResult =
+  | { data: SpellerState['response']; error: null }
+  | { data: null; error: CheckError }
 
 const Navigator = () => {
   const router = useRouter()
@@ -30,6 +35,8 @@ const Navigator = () => {
   const [isFetching, setIsFetching] = useState(false)
   const currentPage = Number(searchParams?.get('page')) || 1
   const currentPageRef = useRef<number | null>(null)
+  // 응답을 기다리는 요청 (페이지 번호별)
+  const pendingRef = useRef(new Map<number, Promise<FetchResult>>())
 
   const createPageURL = (nextPage: number) => {
     if (!searchParams) return `${pathname}`
@@ -40,9 +47,9 @@ const Navigator = () => {
   }
 
   // 성공하면 결과를 responseMap에 저장한다. 실패해도 예외를 던지지 않는다
-  const fetchSpellCheck = async (
+  const requestSpellCheck = async (
     payload: Required<Omit<CheckPayload, 'pageSize'>>,
-  ) => {
+  ): Promise<FetchResult> => {
     // 첫 검사와 같은 기준으로 나눠야 페이지 수가 맞는다
     const { data, error } = await checkText({
       ...payload,
@@ -56,6 +63,21 @@ const Navigator = () => {
     }
     updateResponseMap({ ...response, pageIdx: payload.pageIdx })
     return { data: response, error: null }
+  }
+
+  // 같은 페이지를 이미 요청 중이면 새로 보내지 않고 그 결과를 함께 기다린다.
+  // (미리 받는 중에 사용자가 화살표를 누른 경우)
+  const fetchSpellCheck = (
+    payload: Required<Omit<CheckPayload, 'pageSize'>>,
+  ) => {
+    const pending = pendingRef.current.get(payload.pageIdx)
+    if (pending) return pending
+
+    const request = requestSpellCheck(payload).finally(() => {
+      pendingRef.current.delete(payload.pageIdx)
+    })
+    pendingRef.current.set(payload.pageIdx, request)
+    return request
   }
 
   const handlePagination = async (page: number) => {
