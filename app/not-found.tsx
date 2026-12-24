@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Footer } from '@/shared/ui/footer'
 import { Header } from '@/shared/ui/header'
-import { ROUTES } from '@/shared/config'
+import { AD_FREE, ROUTES } from '@/shared/config'
 
 // robots 는 지정하지 않는다. Next 가 404 응답에 noindex 를 자동으로 넣는다.
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const LINKS = [
   { label: '맞춤법 검사하기', route: ROUTES.speller },
   { label: '사용법', route: ROUTES.guide },
-  { label: '묻고 답하기', route: ROUTES.qaBoard },
+  ...(AD_FREE ? [] : [{ label: '묻고 답하기', route: ROUTES.qaBoard }]),
   { label: '문의하기', route: ROUTES.feedback },
 ]
 

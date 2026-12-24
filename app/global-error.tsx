@@ -2,6 +2,9 @@
 
 import { BaseLayout } from '@/shared/ui/base-layout'
 
+// <a> 에는 basePath 가 자동으로 붙지 않으므로 직접 붙인다
+const HOME_URL = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`
+
 export default function GlobalError() {
   return (
     <html lang='ko'>
@@ -26,7 +29,7 @@ export default function GlobalError() {
                 문의하기
               </a>
               <a
-                href='/'
+                href={HOME_URL}
                 className='flex h-[3.375rem] w-[8rem] items-center justify-center rounded-lg bg-primary p-0 text-lg font-semibold text-white pc:h-[4rem] pc:w-[9.5rem] pc:text-xl'
               >
                 처음 페이지

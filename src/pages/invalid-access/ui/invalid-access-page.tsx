@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export const InvalidAccessPage = () => {
   return (
     <div className='flex w-full flex-col items-center px-4 py-10 text-base leading-[140%] tracking-[-0.02rem] tab:text-lg tab:tracking-[-0.0225rem] pc:py-16 pc:text-[1.375rem] pc:leading-[170%] pc:tracking-[-0.0275rem]'>
@@ -16,7 +18,7 @@ export const InvalidAccessPage = () => {
             직접 접근하시는 것은 정상적인 이용 방법이 아닙니다.
           </p>
           <p>
-            바른한글을 이용하시려면 <a href='/speller'>메인 페이지</a>에서
+            바른한글을 이용하시려면 <Link href='/speller'>메인 페이지</Link>에서
             검사하고자 하는 텍스트를 입력해 주세요.
           </p>
           <br />
