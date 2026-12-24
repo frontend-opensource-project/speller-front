@@ -74,11 +74,16 @@ const Textarea = forwardRef<TextareaHandle, TextareaProps>(
 
       if (!textarea) return
 
+      // 높이를 다시 재느라 입력창이 잠깐 줄어들면 바깥 스크롤이 위로 밀리므로, 재고 나서 되돌린다
+      const scrollTop = scrollRef.current?.getScrollPosition().y ?? 0
+
       textarea.style.height = '100%'
 
       if (textarea.value.length > 0) {
         textarea.style.height = `${textarea.scrollHeight}px`
       }
+
+      scrollRef.current?.scrollTo({ top: scrollTop, behavior: 'instant' })
     }
 
     const setTextareaValue = (value: string) => {
